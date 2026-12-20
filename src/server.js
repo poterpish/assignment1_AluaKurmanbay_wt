@@ -1,10 +1,21 @@
 import http from 'http';
 import { router } from './router.js';
+import { sendError } from './utils.js';
 
 const PORT = process.env.PORT || 3000;
 
-const server = http.createServer((req, res) => {
-    router(req, res);
+const server = http.createServer(async (req, res) => {
+    try {
+        await router(req, res);
+    } catch (error) {
+        console.error(error);
+
+        if (!res.headersSent) {
+            sendError(res, 500, 'Internal server error');
+        } else {
+            res.end();
+        }
+    }
 });
 
 server.listen(PORT, () => {
