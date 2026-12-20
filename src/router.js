@@ -1,8 +1,10 @@
 import { URL } from 'url';
+
 import {
     getInfo,
     getMovies,
-    getMovieById
+    getMovieById,
+    createMovie
 } from './handlers.js';
 
 import { sendError } from './utils.js';
@@ -27,8 +29,12 @@ export async function router(req, res) {
             return getMovies(req, res, url);
         }
 
+        if (method === 'POST') {
+            return createMovie(req, res);
+        }
+
         return sendError(res, 405, 'Method not allowed', {
-            Allow: 'GET'
+            Allow: 'GET, POST'
         });
     }
 

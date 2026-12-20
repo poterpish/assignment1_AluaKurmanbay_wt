@@ -22,7 +22,7 @@
         "title": "The Dark Knight",
         "genre": "Action",
         "year": 2008,
-        "rating": 9.0,
+        "rating": 9,
         "createdAt": "2026-12-20T10:00:00.000Z",
         "updatedAt": "2026-12-20T10:00:00.000Z"
     },
@@ -43,5 +43,14 @@
         "rating": 8.5,
         "createdAt": "2026-12-20T10:00:00.000Z",
         "updatedAt": "2026-12-20T10:00:00.000Z"
+    },
+    {
+        "id": "5a5472d2-92cf-4de8-89b6-80626efcbebb",
+        "title": "Avatar",
+        "genre": "Sci-Fi",
+        "year": 2009,
+        "rating": 7.9,
+        "createdAt": "2026-12-20T15:26:47.424Z",
+        "updatedAt": "2026-12-20T15:26:47.424Z"
     }
 ]

@@ -1,5 +1,14 @@
-import { sendJson, sendError } from './utils.js';
-import { readAll } from './storage.js';
+import { randomUUID } from 'crypto';
+
+import {
+    sendJson,
+    sendError,
+    parseBody,
+    sendValidationError
+} from './utils.js';
+
+import { readAll, writeAll } from './storage.js';
+import { validateMovie } from './validate.js';
 
 export function getInfo(req, res) {
     sendJson(res, 200, {
@@ -47,5 +56,42 @@ export async function getMovieById(req, res, id) {
 
     sendJson(res, 200, {
         data: movie
+    });
+}
+
+export async function createMovie(req, res) {
+    let body;
+
+    try {
+        body = await parseBody(req);
+    } catch (error) {
+        return sendError(res, 400, error.message);
+    }
+
+    const { errors, movie } = validateMovie(body);
+
+    if (errors.length > 0) {
+        return sendValidationError(res, errors);
+    }
+
+    const movies = await readAll();
+
+    const now = new Date().toISOString();
+
+    const newMovie = {
+        id: randomUUID(),
+        ...movie,
+        createdAt: now,
+        updatedAt: now
+    };
+
+    movies.push(newMovie);
+
+    await writeAll(movies);
+
+    sendJson(res, 201, {
+        data: newMovie
+    }, {
+        Location: `/api/movies/${newMovie.id}`
     });
 }
