@@ -1,15 +1,10 @@
 import http from 'http';
+import { router } from './router.js';
 
 const PORT = process.env.PORT || 3000;
 
 const server = http.createServer((req, res) => {
-    res.writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8'
-    });
-
-    res.end(JSON.stringify({
-        message: 'Movies API is running'
-    }));
+    router(req, res);
 });
 
 server.listen(PORT, () => {
