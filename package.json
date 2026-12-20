@@ -1,0 +1,14 @@
+{
+  "name": "assignment1-kurmanbay",
+  "version": "1.0.0",
+  "description": "Movies REST API using pure Node.js",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "author": "Alua Kurmanbay",
+  "license": "ISC",
+  "dependencies": {}
+}
