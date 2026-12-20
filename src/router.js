@@ -4,7 +4,10 @@ import {
     getInfo,
     getMovies,
     getMovieById,
-    createMovie
+    createMovie,
+    replaceMovie,
+    updateMovie,
+    deleteMovie
 } from './handlers.js';
 
 import { sendError } from './utils.js';
@@ -52,8 +55,20 @@ export async function router(req, res) {
             return getMovieById(req, res, id);
         }
 
+        if (method === 'PUT') {
+            return replaceMovie(req, res, id);
+        }
+
+        if (method === 'PATCH') {
+            return updateMovie(req, res, id);
+        }
+
+        if (method === 'DELETE') {
+            return deleteMovie(req, res, id);
+        }
+
         return sendError(res, 405, 'Method not allowed', {
-            Allow: 'GET'
+            Allow: 'GET, PUT, PATCH, DELETE'
         });
     }
 
