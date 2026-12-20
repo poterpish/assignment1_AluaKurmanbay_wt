@@ -5,6 +5,17 @@ import { sendError } from './utils.js';
 const PORT = process.env.PORT || 3000;
 
 const server = http.createServer(async (req, res) => {
+    const start = Date.now();
+
+    res.on('finish', () => {
+        const timestamp = new Date().toISOString();
+        const duration = Date.now() - start;
+
+        console.log(
+            `[${timestamp}] ${req.method} ${req.url} ${res.statusCode} - ${duration}ms`
+        );
+    });
+
     try {
         await router(req, res);
     } catch (error) {

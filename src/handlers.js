@@ -97,20 +97,20 @@ export async function createMovie(req, res) {
 }
 
 export async function replaceMovie(req, res, id) {
-    let body;
-
-    try {
-        body = await parseBody(req);
-    } catch (error) {
-        return sendError(res, 400, error.message);
-    }
-
     const movies = await readAll();
 
     const index = movies.findIndex(movie => movie.id === id);
 
     if (index === -1) {
         return sendError(res, 404, 'Movie not found');
+    }
+
+    let body;
+
+    try {
+        body = await parseBody(req);
+    } catch (error) {
+        return sendError(res, 400, error.message);
     }
 
     const { errors, movie } = validateMovie(body);
@@ -136,20 +136,20 @@ export async function replaceMovie(req, res, id) {
 }
 
 export async function updateMovie(req, res, id) {
-    let body;
-
-    try {
-        body = await parseBody(req);
-    } catch (error) {
-        return sendError(res, 400, error.message);
-    }
-
     const movies = await readAll();
 
     const index = movies.findIndex(movie => movie.id === id);
 
     if (index === -1) {
         return sendError(res, 404, 'Movie not found');
+    }
+
+    let body;
+
+    try {
+        body = await parseBody(req);
+    } catch (error) {
+        return sendError(res, 400, error.message);
     }
 
     const { errors, movie } = validateMovie(body, true);
